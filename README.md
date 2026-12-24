@@ -4,12 +4,21 @@
 
 # Gestor de Proyectos API (ASP.NET Core & Repository Pattern)
 
-Backend en **C# / ASP.NET Core** aplicando el patrón **Repository** (`IRepositoryBase`, `RepositoryManager`), paginación con metadatos (`PagedList`, `MetaData`), modelos auditables (`AuditBaseModel`), controladores REST (`AccountsController`, `ClientsController`, `TransactionController`) y migraciones de Entity Framework Core.
+Backend en **C# / ASP.NET Core** organizado por capas aplicando el patrón **Repository**, paginación con metadatos (`PagedList`, `MetaData`), modelos auditables (`AuditBaseModel`) y migraciones de Entity Framework Core.
 
-## Cómo compilar / ejecutar
+## Estructura del proyecto
 
 ```text
-Configurar la cadena 'sqlConnection' en appsettings antes de aplicar migraciones EF Core.
+csharp-project-manager-api/
+├── assets/banner.png
+├── database/               # Scripts SQL auxiliares
+└── src/
+    ├── App/                # Program, Startup, DbContext y AutoMapper Profiles
+    ├── Controllers/        # Controladores REST (cuentas, clientes, transacciones)
+    ├── Interfaces/         # Contratos genéricos y por entidad
+    ├── Migrations/         # Migraciones Entity Framework Core
+    ├── Models/             # Entidades, respuestas, DTOs y paginación
+    └── Repositories/       # Implementaciones de repositorio y RepositoryManager
 ```
 
 ---
